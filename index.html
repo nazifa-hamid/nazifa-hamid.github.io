@@ -125,8 +125,53 @@
 
     <div class="divider">~~~</div>
 
-    <h2>RESEARCH INTERESTS</h2>
-    <div>HCI · Trustworthy AI systems · Software Engineering · AI for SE · On-device deployment of large models.</div>
+    <h2>RESEARCH PROJECTS</h2>
+    <ul class="bullets">
+      <li><strong>Reliability-aware build failure diagnosis and retrieval-augmented repair</strong> <span class="role-meta">(Samsung ARF; Project Proposer and Implementation Lead · 2023–2025)</span>
+        <ul class="bullets sub">
+          <li>Built training datasets by mining failed CI logs and historical fixes, with log normalization and deduplication.</li>
+          <li>Fine-tuned CodeBERT for binary classification of CI-side vs. code-side build failures.</li>
+          <li>Designed a reliability gate using energy-based OOD detection (vs. MSP baseline) to defer uncertain failures to human engineers.</li>
+          <li>Integrated Qwen2.5-Coder-7B for automated repair using RAG with hybrid BM25 + FAISS retrieval; validated patches through proof builds.</li>
+          <li>Outcome: reduced wasted patch attempts from 19% to 6%; resolved ~40% of code-side failures with accepted patches; adopted by 50+ projects.</li>
+        </ul>
+      </li>
+      <li><strong>On-device AI for multimedia search and transcription</strong> <span class="role-meta">(Samsung Internal AI PoC; Project Proposer and Developer · 2023)</span>
+        <ul class="bullets sub">
+          <li>Proposed on-device speech-based search for audio/video files in Samsung's mobile file manager.</li>
+          <li>Fine-tuned Whisper for Bengali transcription and used Silero VAD to strip non-speech segments before decoding, reducing inference load for English and Bengali audio.</li>
+          <li>Quantized the model with GGML and deployed it via whisper.cpp for fully on-device inference under mobile CPU/memory constraints.</li>
+          <li>Built an Android PoC with keyword search over transcripts, subtitle generation, and lyric generation.</li>
+          <li>Outcome: ranked in the top five of 60+ internal PoC ideas; later adopted by management for subtitles on internal training videos and for meeting transcription.</li>
+        </ul>
+      </li>
+      <li><strong>Study of developer behavior around AI-tool usage</strong> <span class="role-meta">(Samsung Internal Empirical Study · 2026–present)</span>
+        <ul class="bullets sub">
+          <li>Analyzing commit metadata across internal repositories to measure developer AI coding assistant adoption.</li>
+          <li>Identifying AI-assisted commits by matching attribution trailers in commit messages; tracking adoption rate over time and commit throughput before vs. after adoption.</li>
+          <li>Outcome: findings informed internal AI usage policies.</li>
+        </ul>
+      </li>
+      <li><strong><a href="https://github.com/nazifa-hamid/explorer" target="_blank" rel="noopener">Agent Explorer: a research agent with graph-based orchestration</a></strong> <span class="role-meta">(independent project)</span>
+        <ul class="bullets sub">
+          <li>Built a tool-using research agent (plan, web search, page fetch, note-taking) in LangGraph with the OpenAI API.</li>
+          <li>Enforced execution constraints at the graph level (turn caps, plan adherence).</li>
+          <li>Finding: code-level constraints had a larger effect on agent reliability than model choice and system prompts.</li>
+        </ul>
+      </li>
+      <li><strong>Bengali book reader for the visually impaired</strong> <span class="role-meta">(Integrated Design Project I &amp; II, MIST · 2019–2020)</span>
+        <ul class="bullets sub">
+          <li>Used transfer learning to fine-tune an ImageNet-pretrained EfficientNetB0 in TensorFlow/Keras to recognize 934 Bengali word classes, with Albumentations-based augmentation to handle real-world page photos.</li>
+          <li>Integrated the recognizer with the Google TTS API and co-built the Android app around it.</li>
+        </ul>
+      </li>
+      <li><strong>Difficulty analysis of Sudoku using human-like solving techniques</strong> <span class="role-meta">(undergraduate thesis, MIST · 2020–2021; supervisor: Abu Wasif, BUET)</span>
+        <ul class="bullets sub">
+          <li>Modeled Sudoku as a constraint satisfaction problem (CSP) and built two solvers: a constraint-propagation solver using human techniques, and a backtracking search solver.</li>
+          <li>Conducted an empirical study using a dataset of ~33,000 17-clue puzzles and a separate variable-clue dataset to investigate how puzzle characteristics influence difficulty across different solving approaches. <span class="tech">Python, Pandas, NumPy.</span></li>
+        </ul>
+      </li>
+    </ul>
 
     <div class="divider">~~~</div>
 
@@ -134,64 +179,69 @@
 
     <div class="role">
       <div><strong>Senior Software Engineer</strong> — Samsung R&amp;D Institute Bangladesh</div>
-      <div class="role-meta">January 2022 — Present (4 years)</div>
+      <div class="role-meta">September 2021 — Present</div>
     </div>
 
     <ul class="bullets">
-      <li>Research &amp; innovation: Leading two Samsung Advanced Research Fund projects (Samsung's internal research initiative):
+      <li><strong>Tizen SDK Build System (TSB)</strong> <span class="role-meta">(2026)</span>
         <ul class="bullets sub">
-          <li><strong>ML-based build failure classification &amp; iterative error resolution</strong> — Designed and built a 4-stage pipeline: a lightweight classifier routing code-side vs. CI-side failures, a prompt-generator model, and a coder LLM augmented with retrieval over a corpus of historical bug-fix pairs. Closed the loop with automated PR creation and an iterative proof-build validation cycle.</li>
-          <li><strong>AI-driven on-device multimedia search</strong> — Developed in-file-manager video/audio search via on-device speech transcription. Fine-tuned and quantized ASR model for real-time inference within Samsung mobile hardware constraints; extended to on-device subtitle and lyric generation.</li>
+          <li>Refactored a legacy distributed build platform, modernizing Node.js services and inter-service architecture, MySQL/MongoDB integrations, build-job coordination, and cross-platform worker execution (Linux, macOS, Windows).</li>
+          <li>Re-established the platform at Samsung HQ using Docker Swarm, Proxmox VE, Terraform, and Ansible.</li>
         </ul>
       </li>
-      <li>Cloud architecture &amp; security: Architected and deployed AWS infrastructure for Samsung Nepal E-store and 3 additional projects. Implemented security-compliant configurations across EC2, RDS and other resources; completed 3 cloud security audits in 2 years.</li>
-      <li>Distributed systems &amp; virtualization: Engineered DIBS, a distributed build system for Tizen Studio, orchestrating Docker Swarm across multiple physical nodes. Refactored the legacy DIBS codebase from Node 10 to Node 22. Introduced Proxmox VE to improve resource utilization and implemented Infrastructure as Code (IaC) using Ansible and Terraform.</li>
-      <li>CI/CD &amp; build optimization: Built automated CI pipelines on GitHub Actions and PMEase QuickBuild for Android and Windows projects. Reduced Android build times ~25% via parallelization; cut CI-related build failures from ~15% to under ~6%.</li>
-      <li>Process automation: Built Python tooling to automate the end-to-end release lifecycle — build triggers, testing, metadata parsing, release-note generation, in-store deployment. Reduced release-engineer manual work by ~80%, release time by ~40%, with 0 delayed releases.</li>
+      <li><strong>Cloud infrastructure &amp; security</strong>
+        <ul class="bullets sub">
+          <li>Designed and maintained AWS infrastructure for Tizen's official hub (tizen.org), the Tizen OS developer portal (samsungtizenos.com), the Samsung Nepal e-store, and other projects using Terraform.</li>
+          <li>Implemented security-compliant configurations and completed four cloud security audits in two years.</li>
+        </ul>
+      </li>
+      <li><strong>CI/CD &amp; build optimization</strong>
+        <ul class="bullets sub">
+          <li>Built CI pipelines for Android and Windows applications including Samsung Health Monitor, S Health, Galaxy Wearable, and Samsung Browser using GitHub Actions and QuickBuild.</li>
+          <li>Reduced Windows build times by ~25% through build parallelization and cut CI-related failures from ~15% to below ~3%.</li>
+        </ul>
+      </li>
+      <li><strong>Release process automation</strong>
+        <ul class="bullets sub">
+          <li>Automated builds, testing, release notes, and store deployments in Python.</li>
+          <li>Reduced manual work by ~60% and release time by ~40%.</li>
+        </ul>
+      </li>
     </ul>
 
     <div class="divider">~~~</div>
 
     <h2>EDUCATION</h2>
-    <div>B.Sc., Computer Science and Engineering — Military Institute of Science and Technology</div>
-    <div class="role-meta">January 2017 — March 2021 </div>
-    <div style="margin-top: 10px;"><strong>GRE: 322 (Q165, V157, AWA 4.0)</strong></div>
-    <div><strong>English proficiency: IELTS 8.5</strong></div>
+    <div><strong>B.Sc. in Computer Science and Engineering</strong> — Military Institute of Science and Technology (MIST), Dhaka, Bangladesh</div>
+    <div class="role-meta">January 2017 — March 2021</div>
+    <div style="margin-top: 6px;">Final-year term GPAs: 3.82 and 3.88</div>
+    <div style="margin-top: 10px;"><strong>GRE: 322 (Quantitative 165, Verbal 157, Analytical Writing 4.0)</strong></div>
+    <div><strong>IELTS Academic: 8.5</strong></div>
 
     <div class="divider">~~~</div>
 
     <h2>SKILLS</h2>
     <div class="section">
-      <div class="row"><span class="label">PRIMARY:</span>Python, C++, Bash</div>
-      <div class="row"><span class="label">ML / DL:</span>TensorFlow, PyTorch, Model quantization, LLM fine-tuning, RAG, Knowledge graphs</div>
-      <div class="row"><span class="label">CLOUD:</span>AWS, Ansible, Terraform, Proxmox VE, Docker, Docker Swarm</div>
-      <div class="row"><span class="label">CI/CD:</span>GitHub Actions, PMEase QuickBuild, Jenkins</div>
-      <div class="row"><span class="label">DATA:</span>MySQL, Redis, MongoDB</div>
-      <div class="row"><span class="label">ALSO:</span>C, Java</div>
+      <div class="row"><span class="label">PROGRAMMING:</span>Python, C++, Bash; familiar with C and Java</div>
+      <div class="row"><span class="label">ML:</span>PyTorch, TensorFlow, TensorFlow Lite, Hugging Face Transformers, model fine-tuning, quantization, RAG, LangChain, LangGraph</div>
+      <div class="row"><span class="label">INFRA:</span>Docker, Proxmox, Terraform, Ansible, AWS</div>
+      <div class="row"><span class="label">CI/CD:</span>Jenkins, GitHub Actions, QuickBuild</div>
+      <div class="row"><span class="label">DATA:</span>MySQL, MongoDB, Redis</div>
     </div>
 
     <div class="divider">~~~</div>
 
     <h2>AWARDS</h2>
     <ul class="bullets">
-      <li>Samsung Icon Award — 2022</li>
+      <li><strong>Samsung Icon Engineer</strong> <span class="role-meta">(2022)</span> — awarded for excellent engineering contributions at Samsung.</li>
     </ul>
 
     <div class="divider">~~~</div>
 
-    <h2>PROJECTS</h2>
+    <h2>ADDITIONAL ACTIVITIES</h2>
     <ul class="bullets">
-      <li><strong><a href="https://github.com/nazifa-hamid/explorer" target="_blank" rel="noopener">Agent Explorer: Research Agent Built with LangGraph</a></strong> <span class="role-meta">(personal project, 2026)</span>
-        <ul class="bullets sub">
-          <li>Designed and implemented a LangGraph-based research agent that decomposes questions, performs web search, extracts source-attributed evidence, and generates cited reports through a constrained tool-use workflow.</li>
-          <li>Engineered graph-level control logic (routing, bounded execution, state management, and recovery/nudge mechanisms) to improve agent reliability beyond prompt engineering alone.</li>
-          <li>Designed a traceable architecture exposing every planning, search, retrieval, and note-taking decision to study agent behavior, context management, and orchestration.</li>
-          <li>Built deterministic tests for graph routing and tool execution independent of LLM inference, enabling reproducible evaluation of agent workflows.</li>
-        </ul>
-        <div class="tech">Python, LangGraph, LangChain, OpenAI API.</div>
-      </li>
-      <li><strong>Difficulty analysis of Sudoku puzzles using human-like solving techniques</strong> — undergrad thesis. Implemented 16 Sudoku solver algorithms across two datasets to study what makes a puzzle hard. <span class="tech">Python, Pandas, NumPy.</span></li>
-      <li><strong>Bangla book reader for blind people</strong> — given an image of a Bangla text document, the app extracts text, converts it to speech, and reads it aloud. <span class="tech">Deep-learning OCR, TensorFlow, text-to-speech.</span></li>
+      <li><strong>Samsung Junior Software Academy</strong> — taught programming to underprivileged children.</li>
+      <li><strong>MIST Computer Club</strong> — organized programming contests; competed in intra-university and national contests representing MIST.</li>
     </ul>
 
     <div class="divider">~~~</div>
@@ -199,6 +249,7 @@
     <h2>CONTACT</h2>
     <div class="section">
       <div class="row"><span class="label">EMAIL:</span><a href="mailto:nhrafa.96[at]gmail.com">nhrafa.96[at]gmail.com</a></div>
+      <div class="row"><span class="label">GITHUB:</span><a href="https://github.com/nazifa-hamid" target="_blank" rel="noopener">github.com/nazifa-hamid</a></div>
     </div>
   </main>
 </body>
