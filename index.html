@@ -152,6 +152,13 @@
           <li>Outcome: findings informed internal AI usage policies.</li>
         </ul>
       </li>
+      <li><strong><a href="https://github.com/nazifa-hamid/agent-pr-security-study" target="_blank" rel="noopener">Security of AI-agent vs. human pull requests: an empirical study</a></strong> <span class="role-meta">(independent project · 2026)</span>
+        <ul class="bullets sub">
+          <li>Adapted the method of Sajadi et al. (security of AI patches on SWE-bench) to 606 real-world Python PRs: 338 agent PRs from the AIDev dataset and 268 human-account PRs mined via the GitHub API.</li>
+          <li>Built a before/after static analysis pipeline with Bandit and Semgrep, using merge-base commits to isolate warnings introduced by each PR. Manually reviewed all 88 new warnings using source–sink analysis, labeling each as a real weakness, false positive, or pre-existing issue.</li>
+          <li>Finding: 43% of human-account PRs disclosed AI use, and AIDev-style rules missed at least 36% of them; after review, only 2 of 88 warnings were real weaknesses, with no clear difference between groups.</li>
+        </ul>
+      </li>
       <li><strong><a href="https://github.com/nazifa-hamid/explorer" target="_blank" rel="noopener">Agent Explorer: a research agent with graph-based orchestration</a></strong> <span class="role-meta">(independent project)</span>
         <ul class="bullets sub">
           <li>Built a tool-using research agent (plan, web search, page fetch, note-taking) in LangGraph with the OpenAI API.</li>
